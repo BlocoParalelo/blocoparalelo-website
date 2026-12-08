@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HomeView from '@/components/views/HomeView.astro';
+import { getRoutePath } from '@/i18n/routes';
+---
+
+<BaseLayout
+  title="Bloco Paralelo — Ideas that turn into impact"
+  description="Independent technology development and innovation initiative: software, data, Business Intelligence, artificial intelligence, and automation."
+  locale="en"
+  path={getRoutePath('home', 'en')}
+  alternatePath={getRoutePath('home', 'pt-br')}
+>
+  <HomeView locale="en" />
+</BaseLayout>

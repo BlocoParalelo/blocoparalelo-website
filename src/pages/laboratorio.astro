@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LabView from '@/components/views/LabView.astro';
+import { getRoutePath } from '@/i18n/routes';
+---
+
+<BaseLayout
+  title="Laboratório"
+  description="Pesquisas, experimentos, protótipos e exploração de tecnologias emergentes na Bloco Paralelo."
+  locale="pt-br"
+  path={getRoutePath('lab', 'pt-br')}
+  alternatePath={getRoutePath('lab', 'en')}
+>
+  <LabView locale="pt-br" />
+</BaseLayout>

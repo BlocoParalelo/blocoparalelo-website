@@ -1,0 +1,86 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { SITE_CONFIG, type Locale } from '@/data/site';
+import { UI_TEXT } from '@/i18n/ui';
+import { buildCanonicalUrl, buildOrganizationSchema } from '@/lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  path: string;
+  alternatePath: string;
+  noindex?: boolean;
+}
+
+const { title, description, locale, path, alternatePath, noindex = false } = Astro.props;
+const t = UI_TEXT[locale];
+const fullTitle = title.includes(SITE_CONFIG.name) ? title : `${title} | ${SITE_CONFIG.name}`;
+const canonicalUrl = buildCanonicalUrl(path);
+const alternateUrl = buildCanonicalUrl(alternatePath);
+const ptUrl = locale === 'pt-br' ? canonicalUrl : alternateUrl;
+const enUrl = locale === 'en' ? canonicalUrl : alternateUrl;
+const htmlLang = locale === 'pt-br' ? 'pt-BR' : 'en';
+const ogLocale = locale === 'pt-br' ? 'pt_BR' : 'en_US';
+const schema = JSON.stringify(buildOrganizationSchema(locale));
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ptUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content={`${SITE_CONFIG.url}/favicon.svg`} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={schema} />
+
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('bp-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {
+          // Ignore storage restrictions
+        }
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[#A3E635] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0F172A]"
+    >
+      {t.skipToContent}
+    </a>
+    <Header locale={locale} currentPath={path} />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectsView from '@/components/views/ProjectsView.astro';
+import { getRoutePath } from '@/i18n/routes';
+---
+
+<BaseLayout
+  title="Projects"
+  description="Catalog of public projects and repositories by Bloco Paralelo."
+  locale="en"
+  path={getRoutePath('projects', 'en')}
+  alternatePath={getRoutePath('projects', 'pt-br')}
+>
+  <ProjectsView locale="en" />
+</BaseLayout>

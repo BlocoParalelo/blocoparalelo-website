@@ -1,0 +1,6 @@
+# Redirects for Cloudflare Pages
+# Trailing slash normalization and legacy paths
+/pt-br / 301
+/pt-br/* /:splat 301
+/en/home /en 301
+/home / 301

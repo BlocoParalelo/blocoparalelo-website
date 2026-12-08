@@ -1,0 +1,89 @@
+---
+import { SITE_CONFIG, type Locale } from '@/data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const content = {
+  'pt-br': {
+    eyebrow: 'Transparência',
+    title: 'Política de Privacidade',
+    updated: 'Última atualização: dezembro de 2026',
+    sections: [
+      {
+        heading: '1. Coleta de dados',
+        body: 'Este site institucional é gerado de forma estática e não utiliza cookies de rastreamento, scripts de análise comportamental, pixels de publicidade ou formulários de captura de dados.',
+      },
+      {
+        heading: '2. Armazenamento local no navegador',
+        body: 'Armazenamos apenas a sua preferência de tema visual (claro ou escuro) na chave localStorage "bp-theme" do seu navegador, exclusivamente para manter sua escolha entre visitas.',
+      },
+      {
+        heading: '3. Links externos e hospedagem',
+        body: 'Ao acessar links externos, como o GitHub oficial da organização, aplicam-se as políticas de privacidade da respectiva plataforma. Quando hospedado em infraestrutura de borda (como Cloudflare Pages), registros técnicos mínimos de acesso HTTP podem ser processados pela camada de rede para segurança e disponibilidade.',
+      },
+      {
+        heading: '4. Contato',
+        body: `Dúvidas sobre esta política podem ser enviadas para ${SITE_CONFIG.email}.`,
+      },
+    ],
+  },
+  en: {
+    eyebrow: 'Transparency',
+    title: 'Privacy Policy',
+    updated: 'Last updated: December 2026',
+    sections: [
+      {
+        heading: '1. Data collection',
+        body: 'This institutional website is statically generated and does not use tracking cookies, behavioral analytics scripts, advertising pixels, or data-capture forms.',
+      },
+      {
+        heading: '2. Local browser storage',
+        body: 'We only store your visual theme preference (light or dark) in your browser localStorage key "bp-theme", strictly to preserve your choice across visits.',
+      },
+      {
+        heading: '3. External links and hosting',
+        body: 'When following external links, such as our official GitHub organization, the privacy policies of those platforms apply. When served via edge infrastructure (such as Cloudflare Pages), minimal technical HTTP access logs may be processed at the network layer for security and availability.',
+      },
+      {
+        heading: '4. Contact',
+        body: `Questions regarding this policy can be sent to ${SITE_CONFIG.email}.`,
+      },
+    ],
+  },
+}[locale];
+---
+
+<section
+  class="border-b border-slate-200 bg-[#F1F5F9]/60 py-16 dark:border-slate-800 dark:bg-slate-900/40"
+>
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <p
+      class="font-mono text-xs font-semibold tracking-wider text-[#4d7c0f] uppercase dark:text-[#A3E635]"
+    >
+      {content.eyebrow}
+    </p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+      {content.title}
+    </h1>
+    <p class="mt-3 font-mono text-xs text-slate-500 dark:text-slate-400">{content.updated}</p>
+  </div>
+</section>
+
+<section class="py-16">
+  <div class="mx-auto max-w-4xl space-y-8 px-4 sm:px-6 lg:px-8">
+    {
+      content.sections.map((section) => (
+        <article class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60">
+          <h2 class="text-lg font-semibold text-slate-900 dark:text-white">{section.heading}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            {section.body}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>

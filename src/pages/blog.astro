@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogView from '@/components/views/BlogView.astro';
+import { getRoutePath } from '@/i18n/routes';
+---
+
+<BaseLayout
+  title="Blog"
+  description="Artigos institucionais e notas técnicas da Bloco Paralelo."
+  locale="pt-br"
+  path={getRoutePath('blog', 'pt-br')}
+  alternatePath={getRoutePath('blog', 'en')}
+>
+  <BlogView locale="pt-br" />
+</BaseLayout>

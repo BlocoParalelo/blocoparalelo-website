@@ -1,0 +1,169 @@
+---
+import { ArrowUpRight, Check, Copy, GitBranch, Mail } from 'lucide-astro';
+import { SITE_CONFIG, type Locale } from '@/data/site';
+import { UI_TEXT } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_TEXT[locale];
+
+const content = {
+  'pt-br': {
+    eyebrow: 'Contato',
+    title: 'Canais institucionais',
+    intro:
+      'Para conversas técnicas, colaborações ou dúvidas sobre os projetos públicos da Bloco Paralelo, utilize os canais oficiais abaixo.',
+    emailTitle: 'E-mail institucional',
+    emailDesc: 'Canal direto vinculado à organização Bloco Paralelo.',
+    githubTitle: 'GitHub oficial',
+    githubDesc: 'Acompanhe os repositórios públicos, issues e atualizações técnicas.',
+    githubBtn: 'Acessar organização no GitHub',
+    note: 'Este site é estático e não coleta dados por formulários web. O contato ocorre diretamente pelos canais oficiais listados acima.',
+  },
+  en: {
+    eyebrow: 'Contact',
+    title: 'Official channels',
+    intro:
+      'For technical discussions, collaborations, or questions about Bloco Paralelo public projects, reach out through the official channels below.',
+    emailTitle: 'Official email',
+    emailDesc: 'Direct contact channel linked to the Bloco Paralelo organization.',
+    githubTitle: 'Official GitHub',
+    githubDesc: 'Follow public repositories, issues, and technical updates.',
+    githubBtn: 'Visit GitHub organization',
+    note: 'This website is static and does not collect data through web forms. Contact happens directly via the official channels listed above.',
+  },
+}[locale];
+---
+
+<section
+  class="border-b border-slate-200 bg-[#F1F5F9]/60 py-16 dark:border-slate-800 dark:bg-slate-900/40"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <p
+      class="font-mono text-xs font-semibold tracking-wider text-[#4d7c0f] uppercase dark:text-[#A3E635]"
+    >
+      {content.eyebrow}
+    </p>
+    <h1
+      class="mt-2 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white"
+    >
+      {content.title}
+    </h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+      {content.intro}
+    </p>
+  </div>
+</section>
+
+<section class="py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-2">
+      <div
+        class="rounded-xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900/60"
+      >
+        <div
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#F1F5F9] text-slate-900 dark:bg-slate-800 dark:text-[#A3E635]"
+        >
+          <Mail class="h-5 w-5" aria-hidden="true" />
+        </div>
+        <h2 class="mt-4 text-xl font-semibold text-slate-900 dark:text-white">
+          {content.emailTitle}
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{content.emailDesc}</p>
+        <p class="mt-4 font-mono text-sm font-medium text-slate-900 dark:text-white">
+          {SITE_CONFIG.email}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={`mailto:${SITE_CONFIG.email}`}
+            class="inline-flex items-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-[#A3E635] dark:text-[#0F172A] dark:hover:bg-[#bef264]"
+          >
+            <Mail class="h-4 w-4" aria-hidden="true" />
+            <span>{t.common.openEmail}</span>
+          </a>
+          <button
+            type="button"
+            id="copy-email-btn"
+            data-email={SITE_CONFIG.email}
+            data-default-label={t.common.copyEmail}
+            data-copied-label={t.common.copied}
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:bg-[#F1F5F9] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            <Copy id="copy-icon" class="h-4 w-4" aria-hidden="true" />
+            <Check
+              id="copied-icon"
+              class="hidden h-4 w-4 text-[#4d7c0f] dark:text-[#A3E635]"
+              aria-hidden="true"
+            />
+            <span id="copy-label">{t.common.copyEmail}</span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="rounded-xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900/60"
+      >
+        <div
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#F1F5F9] text-slate-900 dark:bg-slate-800 dark:text-[#A3E635]"
+        >
+          <GitBranch class="h-5 w-5" aria-hidden="true" />
+        </div>
+        <h2 class="mt-4 text-xl font-semibold text-slate-900 dark:text-white">
+          {content.githubTitle}
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{content.githubDesc}</p>
+        <p class="mt-4 font-mono text-sm font-medium text-slate-900 dark:text-white">
+          github.com/BlocoParalelo
+        </p>
+        <div class="mt-6">
+          <a
+            href={SITE_CONFIG.githubOrg}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition-colors hover:bg-[#F1F5F9] dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+          >
+            <span>{content.githubBtn}</span>
+            <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p
+      class="mt-8 rounded-xl border border-slate-200 bg-[#F1F5F9]/70 p-4 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-400"
+    >
+      {content.note}
+    </p>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyLabel = document.getElementById('copy-label');
+  const copyIcon = document.getElementById('copy-icon');
+  const copiedIcon = document.getElementById('copied-icon');
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email ?? '';
+    const defaultLabel = copyBtn.dataset.defaultLabel ?? 'Copy';
+    const copiedLabel = copyBtn.dataset.copiedLabel ?? 'Copied';
+
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyLabel) copyLabel.textContent = copiedLabel;
+      copyIcon?.classList.add('hidden');
+      copiedIcon?.classList.remove('hidden');
+
+      window.setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = defaultLabel;
+        copyIcon?.classList.remove('hidden');
+        copiedIcon?.classList.add('hidden');
+      }, 2500);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+</script>

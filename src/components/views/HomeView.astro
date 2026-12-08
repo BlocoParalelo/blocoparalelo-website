@@ -1,0 +1,289 @@
+---
+import { ArrowRight, CheckCircle2, Compass, Layers, ShieldCheck } from 'lucide-astro';
+import AreaCard from '@/components/AreaCard.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import { FOCUS_AREAS } from '@/data/areas';
+import { SITE_CONFIG, type Locale } from '@/data/site';
+import { getRoutePath } from '@/i18n/routes';
+import { UI_TEXT } from '@/i18n/ui';
+import { getFeaturedProjects } from '@/lib/projects';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_TEXT[locale];
+const featuredProjects = getFeaturedProjects();
+
+const content = {
+  'pt-br': {
+    badge: 'Tecnologia · Dados · Inovação',
+    heroTitle: 'Ideias que viram impacto.',
+    heroSubtitle:
+      'A Bloco Paralelo é uma iniciativa independente de desenvolvimento tecnológico e inovação dedicada a construir software, sistemas de dados e produtos digitais com rigor técnico.',
+    aboutEyebrow: 'Organização',
+    aboutTitle: 'Engenharia aplicada a problemas reais',
+    aboutText:
+      'Atuamos de forma independente na interseção entre desenvolvimento de software, Business Intelligence, inteligência artificial e automação — estruturando bases técnicas sólidas com potencial de evolução para um estúdio de tecnologia e produtos digitais.',
+    aboutLink: 'Conheça nossa história e princípios',
+    areasEyebrow: 'Áreas de atuação',
+    areasTitle: 'Frentes de trabalho e exploração',
+    areasDesc:
+      'Seis frentes complementares que orientam nossos projetos, estudos e protótipos técnicos.',
+    areasLink: 'Ver detalhamento das áreas',
+    projectsEyebrow: 'Projetos selecionados',
+    projectsTitle: 'Repositórios e iniciativas públicas',
+    projectsDesc: 'Iniciativas públicas auditadas na organização BlocoParalelo no GitHub.',
+    principlesEyebrow: 'Princípios',
+    principlesTitle: 'Como projetamos e construímos',
+    principles: [
+      {
+        title: 'Compreensão do problema',
+        desc: 'Entender o contexto e a necessidade real antes de escolher ferramentas ou escrever código.',
+      },
+      {
+        title: 'Evolução incremental',
+        desc: 'Desenvolver, testar e refinar entregas em ciclos curtos e verificáveis.',
+      },
+      {
+        title: 'Documentação e segurança',
+        desc: 'Manter código legível, tipado, versionado e protegido desde a primeira linha.',
+      },
+      {
+        title: 'Proporcionalidade técnica',
+        desc: 'Adotar arquiteturas adequadas à escala real do projeto, evitando complexidade artificial.',
+      },
+    ],
+    ctaTitle: 'Quer acompanhar ou conversar sobre a Bloco Paralelo?',
+    ctaDesc:
+      'Explore os repositórios públicos no GitHub ou entre em contato pelos canais institucionais.',
+  },
+  en: {
+    badge: 'Technology · Data · Innovation',
+    heroTitle: 'Ideas that turn into impact.',
+    heroSubtitle:
+      'Bloco Paralelo is an independent technology development and innovation initiative dedicated to building software, data systems, and digital products with engineering rigor.',
+    aboutEyebrow: 'Organization',
+    aboutTitle: 'Engineering applied to real-world problems',
+    aboutText:
+      'We work independently at the intersection of software development, Business Intelligence, artificial intelligence, and automation — building solid technical foundations with the potential to evolve into a technology and digital product studio.',
+    aboutLink: 'Read about our story and principles',
+    areasEyebrow: 'Focus areas',
+    areasTitle: 'Workstreams and exploration',
+    areasDesc:
+      'Six complementary fronts that guide our projects, research, and technical prototypes.',
+    areasLink: 'Explore all focus areas',
+    projectsEyebrow: 'Selected projects',
+    projectsTitle: 'Public repositories and initiatives',
+    projectsDesc: 'Public initiatives audited from the BlocoParalelo GitHub organization.',
+    principlesEyebrow: 'Principles',
+    principlesTitle: 'How we design and build',
+    principles: [
+      {
+        title: 'Problem-first clarity',
+        desc: 'Understand the context and real need before selecting tools or writing code.',
+      },
+      {
+        title: 'Incremental evolution',
+        desc: 'Develop, test, and refine deliverables in short, verifiable cycles.',
+      },
+      {
+        title: 'Documentation & security',
+        desc: 'Keep codebases readable, strongly typed, versioned, and secure from day one.',
+      },
+      {
+        title: 'Proportional architecture',
+        desc: 'Choose architectures suited to the actual scale of each project without artificial complexity.',
+      },
+    ],
+    ctaTitle: 'Want to follow or reach out to Bloco Paralelo?',
+    ctaDesc:
+      'Explore our public repositories on GitHub or contact us through our official channels.',
+  },
+}[locale];
+
+const principleIcons = [Compass, Layers, ShieldCheck, CheckCircle2];
+---
+
+<section
+  class="parallel-grid-bg relative overflow-hidden border-b border-slate-200 dark:border-slate-800"
+>
+  <div
+    class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28"
+  >
+    <div class="lg:col-span-7">
+      <p
+        class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-[#A3E635]"
+      >
+        <span class="h-2 w-2 rounded-full bg-[#A3E635]" aria-hidden="true"></span>
+        {content.badge}
+      </p>
+      <h1
+        class="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white"
+      >
+        {content.heroTitle}
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+        {content.heroSubtitle}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href={getRoutePath('projects', locale)}
+          class="inline-flex items-center gap-2 rounded-lg bg-[#0F172A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-[#A3E635] dark:text-[#0F172A] dark:hover:bg-[#bef264]"
+        >
+          <span>{t.common.viewProjects}</span>
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+        <a
+          href={getRoutePath('contact', locale)}
+          class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-[#F1F5F9] dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+        >
+          <span>{t.common.contactUs}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hidden lg:col-span-5 lg:flex lg:justify-end" aria-hidden="true">
+      <div
+        class="relative w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div class="grid grid-cols-2 gap-4">
+          <div class="h-28 rounded-xl bg-[#0F172A] dark:bg-slate-800"></div>
+          <div class="mt-6 h-28 rounded-xl bg-[#A3E635]"></div>
+          <div
+            class="-mt-4 h-20 rounded-xl border border-slate-200 bg-[#F1F5F9] dark:border-slate-700 dark:bg-slate-800/60"
+          >
+          </div>
+          <div
+            class="mt-2 flex h-20 items-end rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"
+          >
+            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+              {SITE_CONFIG.domain}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  class="border-b border-slate-200 bg-[#F1F5F9]/60 py-16 dark:border-slate-800 dark:bg-slate-900/40"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <SectionHeader eyebrow={content.aboutEyebrow} title={content.aboutTitle} />
+      </div>
+      <div class="lg:col-span-7">
+        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          {content.aboutText}
+        </p>
+        <a
+          href={getRoutePath('about', locale)}
+          class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4d7c0f] hover:underline dark:text-[#A3E635]"
+        >
+          <span>{content.aboutLink}</span>
+          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <SectionHeader
+        eyebrow={content.areasEyebrow}
+        title={content.areasTitle}
+        description={content.areasDesc}
+      />
+      <a
+        href={getRoutePath('areas', locale)}
+        class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#4d7c0f] hover:underline dark:text-[#A3E635]"
+      >
+        <span>{content.areasLink}</span>
+        <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {FOCUS_AREAS.map((area) => <AreaCard area={area} locale={locale} />)}
+    </div>
+  </div>
+</section>
+
+<section
+  class="border-t border-slate-200 bg-[#F1F5F9]/60 py-20 dark:border-slate-800 dark:bg-slate-900/40"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <SectionHeader
+        eyebrow={content.projectsEyebrow}
+        title={content.projectsTitle}
+        description={content.projectsDesc}
+      />
+      <a
+        href={getRoutePath('projects', locale)}
+        class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#4d7c0f] hover:underline dark:text-[#A3E635]"
+      >
+        <span>{t.common.viewProjects}</span>
+        <ArrowRight class="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {featuredProjects.map((project) => <ProjectCard project={project} locale={locale} />)}
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-slate-200 py-20 dark:border-slate-800">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <SectionHeader eyebrow={content.principlesEyebrow} title={content.principlesTitle} />
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        content.principles.map((item, index) => {
+          const Icon = principleIcons[index];
+          return (
+            <div class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60">
+              <Icon class="h-5 w-5 text-[#4d7c0f] dark:text-[#A3E635]" aria-hidden="true" />
+              <h3 class="mt-4 text-base font-semibold text-slate-900 dark:text-white">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {item.desc}
+              </p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-slate-200 bg-[#0F172A] py-16 text-white dark:border-slate-800">
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8"
+  >
+    <div class="max-w-2xl">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{content.ctaTitle}</h2>
+      <p class="mt-2 text-sm text-slate-300 sm:text-base">{content.ctaDesc}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a
+        href={getRoutePath('projects', locale)}
+        class="inline-flex items-center gap-2 rounded-lg bg-[#A3E635] px-5 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#bef264]"
+      >
+        <span>{t.common.viewProjects}</span>
+      </a>
+      <a
+        href={getRoutePath('contact', locale)}
+        class="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+      >
+        <span>{t.common.contactUs}</span>
+      </a>
+    </div>
+  </div>
+</section>

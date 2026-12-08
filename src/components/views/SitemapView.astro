@@ -1,0 +1,131 @@
+---
+import { getRoutePath, type RouteKey } from '@/i18n/routes';
+import type { Locale } from '@/data/site';
+import { UI_TEXT } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ptUi = UI_TEXT['pt-br'];
+const enUi = UI_TEXT.en;
+
+const routeKeys: RouteKey[] = [
+  'home',
+  'about',
+  'areas',
+  'projects',
+  'lab',
+  'blog',
+  'contact',
+  'privacy',
+  'sitemap',
+];
+
+const getLabel = (key: RouteKey, l: Locale) => {
+  const ui = l === 'pt-br' ? ptUi : enUi;
+  if (key === 'privacy') return ui.footer.privacy;
+  if (key === 'sitemap') return ui.footer.sitemap;
+  return ui.nav[key];
+};
+
+const content = {
+  'pt-br': {
+    eyebrow: 'Mapa do site',
+    title: 'Índice de navegação',
+    intro: 'Acesso direto a todas as páginas institucionais em português e inglês.',
+    ptTitle: 'Páginas em Português (PT-BR)',
+    enTitle: 'Páginas em Inglês (EN)',
+    xmlLabel: 'Sitemap XML para mecanismos de busca:',
+  },
+  en: {
+    eyebrow: 'Site map',
+    title: 'Site index',
+    intro: 'Direct access to all institutional pages in Portuguese and English.',
+    ptTitle: 'Portuguese Pages (PT-BR)',
+    enTitle: 'English Pages (EN)',
+    xmlLabel: 'XML Sitemap for search engines:',
+  },
+}[locale];
+---
+
+<section
+  class="border-b border-slate-200 bg-[#F1F5F9]/60 py-16 dark:border-slate-800 dark:bg-slate-900/40"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <p
+      class="font-mono text-xs font-semibold tracking-wider text-[#4d7c0f] uppercase dark:text-[#A3E635]"
+    >
+      {content.eyebrow}
+    </p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+      {content.title}
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-300">{content.intro}</p>
+  </div>
+</section>
+
+<section class="py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-2">
+      <div
+        class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60"
+      >
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-white">{content.ptTitle}</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            routeKeys.map((key) => {
+              const path = getRoutePath(key, 'pt-br');
+              return (
+                <li class="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+                  <a
+                    href={path}
+                    class="font-medium text-slate-800 hover:text-[#4d7c0f] dark:text-slate-200 dark:hover:text-[#A3E635]"
+                  >
+                    {getLabel(key, 'pt-br')}
+                  </a>
+                  <span class="font-mono text-xs text-slate-500 dark:text-slate-400">{path}</span>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+
+      <div
+        class="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60"
+      >
+        <h2 class="text-lg font-semibold text-slate-900 dark:text-white">{content.enTitle}</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            routeKeys.map((key) => {
+              const path = getRoutePath(key, 'en');
+              return (
+                <li class="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+                  <a
+                    href={path}
+                    class="font-medium text-slate-800 hover:text-[#4d7c0f] dark:text-slate-200 dark:hover:text-[#A3E635]"
+                  >
+                    {getLabel(key, 'en')}
+                  </a>
+                  <span class="font-mono text-xs text-slate-500 dark:text-slate-400">{path}</span>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </div>
+
+    <p class="mt-8 text-sm text-slate-600 dark:text-slate-400">
+      {content.xmlLabel}{' '}
+      <a
+        href="/sitemap-index.xml"
+        class="font-mono font-medium text-[#4d7c0f] underline dark:text-[#A3E635]"
+      >
+        /sitemap-index.xml
+      </a>
+    </p>
+  </div>
+</section>

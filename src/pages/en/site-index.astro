@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SitemapView from '@/components/views/SitemapView.astro';
+import { getRoutePath } from '@/i18n/routes';
+---
+
+<BaseLayout
+  title="Site Index"
+  description="Complete navigation index of the Bloco Paralelo institutional website."
+  locale="en"
+  path={getRoutePath('sitemap', 'en')}
+  alternatePath={getRoutePath('sitemap', 'pt-br')}
+>
+  <SitemapView locale="en" />
+</BaseLayout>

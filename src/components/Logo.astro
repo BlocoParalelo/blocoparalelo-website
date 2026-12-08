@@ -1,0 +1,31 @@
+---
+interface Props {
+  showWordmark?: boolean;
+  class?: string;
+}
+
+const { showWordmark = true, class: className = '' } = Astro.props;
+---
+
+<span class={`inline-flex items-center gap-2.5 select-none ${className}`}>
+  <svg
+    width="28"
+    height="28"
+    viewBox="0 0 64 64"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    class="shrink-0"
+  >
+    <path d="M10 18L32 11V46L10 53V18Z" class="fill-[#0F172A] transition-colors dark:fill-white"
+    ></path>
+    <path d="M32 18L54 11V46L32 53V18Z" fill="#A3E635"></path>
+  </svg>
+  {
+    showWordmark && (
+      <span class="text-base font-semibold tracking-tight text-slate-900 sm:text-lg dark:text-white">
+        Bloco <span class="text-[#4d7c0f] dark:text-[#A3E635]">Paralelo</span>
+      </span>
+    )
+  }
+</span>

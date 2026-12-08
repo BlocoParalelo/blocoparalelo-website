@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactView from '@/components/views/ContactView.astro';
+import { getRoutePath } from '@/i18n/routes';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Official contact channels for Bloco Paralelo."
+  locale="en"
+  path={getRoutePath('contact', 'en')}
+  alternatePath={getRoutePath('contact', 'pt-br')}
+>
+  <ContactView locale="en" />
+</BaseLayout>

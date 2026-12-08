@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AboutView from '@/components/views/AboutView.astro';
+import { getRoutePath } from '@/i18n/routes';
+---
+
+<BaseLayout
+  title="Sobre"
+  description="Conheça a história, missão, visão, valores e filosofia de desenvolvimento da Bloco Paralelo."
+  locale="pt-br"
+  path={getRoutePath('about', 'pt-br')}
+  alternatePath={getRoutePath('about', 'en')}
+>
+  <AboutView locale="pt-br" />
+</BaseLayout>

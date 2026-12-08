@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PrivacyView from '@/components/views/PrivacyView.astro';
+import { getRoutePath } from '@/i18n/routes';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy policy and transparency statement for the Bloco Paralelo institutional website."
+  locale="en"
+  path={getRoutePath('privacy', 'en')}
+  alternatePath={getRoutePath('privacy', 'pt-br')}
+>
+  <PrivacyView locale="en" />
+</BaseLayout>

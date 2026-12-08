@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AreasView from '@/components/views/AreasView.astro';
+import { getRoutePath } from '@/i18n/routes';
+---
+
+<BaseLayout
+  title="Áreas de atuação"
+  description="Software, Dados e Business Intelligence, Inteligência Artificial, Automação, Jogos e Simulações, e Soluções Empresariais."
+  locale="pt-br"
+  path={getRoutePath('areas', 'pt-br')}
+  alternatePath={getRoutePath('areas', 'en')}
+>
+  <AreasView locale="pt-br" />
+</BaseLayout>
